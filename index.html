@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow - City Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="weather-container">
+
+        <header class="header">
+            <h1>☀️ WeatherNow</h1>
+            <p>Your daily weather companion</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <form id="weather-form">
+                <label for="city">Search your city</label>
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="city"
+                        placeholder="Enter city name..."
+                    >
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Current Weather -->
+        <section class="current-weather">
+            <h2>Current Weather</h2>
+
+            <div class="weather-main">
+                <div>
+                    <h3 id="city-name">Nashik, India</h3>
+                    <p class="condition">Sunny Day</p>
+                </div>
+
+                <div class="weather-icon">☀️</div>
+            </div>
+
+            <div class="temperature">
+                <span id="temperature">28°</span>
+                <span>C</span>
+            </div>
+
+            <div class="weather-details">
+                <div class="detail">
+                    <span>💨</span>
+                    <p>Wind Speed</p>
+                    <strong>12 km/h</strong>
+                </div>
+
+                <div class="detail">
+                    <span>💧</span>
+                    <p>Humidity</p>
+                    <strong>65%</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weekly Forecast -->
+        <section class="forecast-section">
+            <h2>7-Day Weather Forecast</h2>
+
+            <div class="forecast-container">
+
+                <div class="forecast-card">
+                    <h3>Monday</h3>
+                    <span class="forecast-icon">☀️</span>
+                    <p>30° / 21°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Tuesday</h3>
+                    <span class="forecast-icon">🌤️</span>
+                    <p>29° / 20°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Wednesday</h3>
+                    <span class="forecast-icon">☁️</span>
+                    <p>27° / 19°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Thursday</h3>
+                    <span class="forecast-icon">🌧️</span>
+                    <p>25° / 18°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Friday</h3>
+                    <span class="forecast-icon">⛅</span>
+                    <p>28° / 20°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Saturday</h3>
+                    <span class="forecast-icon">☀️</span>
+                    <p>31° / 22°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Sunday</h3>
+                    <span class="forecast-icon">🌤️</span>
+                    <p>29° / 21°</p>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 WeatherNow | Designed with HTML & CSS</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
