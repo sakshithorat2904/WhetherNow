@@ -1,125 +1,138 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WeatherNow - City Weather Dashboard</title>
+    <meta name="description" content="WeatherNow - Your personal city weather dashboard">
+    <title>WeatherNow | City Weather Dashboard</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-    <main class="weather-container">
+    <div class="app-container">
 
+        <!-- Header -->
         <header class="header">
-            <h1>☀️ WeatherNow</h1>
-            <p>Your daily weather companion</p>
+            <div class="logo">
+                <span class="logo-icon">🌤️</span>
+                <h1>Weather<span>Now</span></h1>
+            </div>
+
+            <div class="header-label">
+                Your Daily Weather Companion
+            </div>
         </header>
 
         <!-- Search Section -->
         <section class="search-section">
-            <form id="weather-form">
-                <label for="city">Search your city</label>
-                <div class="search-box">
-                    <input
-                        type="text"
-                        id="city"
-                        placeholder="Enter city name..."
-                    >
-                    <button type="submit">Search</button>
-                </div>
+            <div>
+                <h2>Discover Your Weather</h2>
+                <p>Check the weather conditions in your city.</p>
+            </div>
+
+            <form id="searchForm" class="search-form">
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Enter city name..."
+                    aria-label="Enter city name"
+                >
+
+                <button type="submit" class="search-btn">
+                    🔍 Search
+                </button>
             </form>
+
+            <p id="searchMessage" class="search-message" role="status"></p>
         </section>
 
         <!-- Current Weather -->
         <section class="current-weather">
-            <h2>Current Weather</h2>
 
-            <div class="weather-main">
+            <div class="section-heading">
                 <div>
-                    <h3 id="city-name">Nashik, India</h3>
-                    <p class="condition">Sunny Day</p>
+                    <span class="eyebrow">CURRENT WEATHER</span>
+                    <h2>Today's Overview</h2>
                 </div>
 
-                <div class="weather-icon">☀️</div>
+                <button id="unitToggle" class="unit-btn" type="button">
+                    Switch to °F
+                </button>
             </div>
 
-            <div class="temperature">
-                <span id="temperature">28°</span>
-                <span>C</span>
-            </div>
+            <div class="weather-main-card">
 
-            <div class="weather-details">
-                <div class="detail">
-                    <span>💨</span>
-                    <p>Wind Speed</p>
-                    <strong>12 km/h</strong>
+                <div class="weather-location">
+                    <div>
+                        <p class="location-label">WEATHER IN</p>
+                        <h2 id="cityName">Nashik</h2>
+                        <p id="currentDate"></p>
+                    </div>
+
+                    <div id="mainEmoji" class="main-emoji">
+                        ☀️
+                    </div>
                 </div>
 
-                <div class="detail">
-                    <span>💧</span>
-                    <p>Humidity</p>
-                    <strong>65%</strong>
+                <div class="temperature-section">
+                    <h1 id="temperature">28°C</h1>
+                    <p id="condition">Sunny</p>
+                    <p id="feelsLike">Feels like 30°C</p>
+                </div>
+
+                <div class="weather-details">
+
+                    <div class="detail-box">
+                        <span>💧</span>
+                        <div>
+                            <p>Humidity</p>
+                            <h3 id="humidity">45%</h3>
+                        </div>
+                    </div>
+
+                    <div class="detail-box">
+                        <span>💨</span>
+                        <div>
+                            <p>Wind Speed</p>
+                            <h3 id="wind">12 km/h</h3>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
 
-        <!-- Weekly Forecast -->
+        <!-- Forecast -->
         <section class="forecast-section">
-            <h2>7-Day Weather Forecast</h2>
 
-            <div class="forecast-container">
-
-                <div class="forecast-card">
-                    <h3>Monday</h3>
-                    <span class="forecast-icon">☀️</span>
-                    <p>30° / 21°</p>
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">7-DAY FORECAST</span>
+                    <h2>Upcoming Weather</h2>
                 </div>
-
-                <div class="forecast-card">
-                    <h3>Tuesday</h3>
-                    <span class="forecast-icon">🌤️</span>
-                    <p>29° / 20°</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Wednesday</h3>
-                    <span class="forecast-icon">☁️</span>
-                    <p>27° / 19°</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Thursday</h3>
-                    <span class="forecast-icon">🌧️</span>
-                    <p>25° / 18°</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Friday</h3>
-                    <span class="forecast-icon">⛅</span>
-                    <p>28° / 20°</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Saturday</h3>
-                    <span class="forecast-icon">☀️</span>
-                    <p>31° / 22°</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Sunday</h3>
-                    <span class="forecast-icon">🌤️</span>
-                    <p>29° / 21°</p>
-                </div>
-
             </div>
+
+            <!-- JavaScript generates forecast cards here -->
+            <div id="forecastContainer" class="forecast-container"></div>
+
         </section>
 
-        <footer>
-            <p>© 2026 WeatherNow | Designed with HTML & CSS</p>
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 WeatherNow | Built with HTML, CSS & JavaScript</p>
+            <p>Developed as part of the SkillMe Web Development Internship.</p>
         </footer>
 
-    </main>
+    </div>
 
     <script src="script.js"></script>
+
 </body>
 </html>
